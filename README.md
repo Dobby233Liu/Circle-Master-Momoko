@@ -31,14 +31,14 @@ Then:
 - HTML5 / JavaScript (Canvas API)
 - Tailwind CSS (~~CDN~~ Vite plugin)
 - Font Awesome (CDN or local depending on environment)
-- Claude (on Masaki Mori's side, presumably)
+- Claude (on Masaki Mori's side)
 - i18next (CDN or local depending on environment)
 - Vite
 
 ## 開発履歴
 
 - 2026-01-18: プロジェクト作成、主要機能の実装
-- 2026-01-20: Change page header; last update by Masaki Mori
+- 2026-01-20: Change page header (by Masaki Mori)
   - Up to this point a good chunk of the code (mainly the UI and drawing code)
     seems AI-generated
 - 2026-01-29 to 01-30: Start fork; add i18n
@@ -49,6 +49,10 @@ Then:
     and manifest; started hosting this under my github.io domain
 - 2026-02-24: Added building pipeline using Vite, modularize src
 - 2026-03-07+15: Improve i18n system
+- 2026-10: Upstream receives Mori Lab-related modifications, including SEO and an
+  about dialog
+- 2026-11-28+29: Manually merge sensible changes; rework `mlg-about`;
+  update translations; change canonical URL
 
 ## ライセンス
 
