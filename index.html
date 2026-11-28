@@ -2,22 +2,59 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <title data-i18n="appName">Circle M@ster Momoko</title>
-    <meta property="og:title" content="Circle M@ster Momoko" />
-    <meta property="og:description" content="トゲトゲなさんかくを、まあるくしてね。" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <title>Circle M@ster Momoko - 真円を描いてスコアを競うWebゲーム</title>
     <meta name="theme-color" content="#efb864" />
-    <meta property="og:image" content="https://m-masaki72.github.io/Circle-Master-Momoko/ScreenShot.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta property="og:locale" content="ja_JP" />
     <meta property="og:locale:alternate" content="zh_CN" />
     <meta property="og:locale:alternate" content="en_US" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://m-masaki72.github.io/Circle-Master-Momoko/" />
     <link rel="icon" href="./favicon.ico" />
     <link rel="manifest" href="./app.webmanifest" />
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="color-scheme" content="normal" />
+    <meta name="description" content="マウスや指でフリーハンドの円を描き、真円度をスコアで競うWebゲーム。筆跡の重心と平均半径からのズレで判定し、スコアに応じて桃子ちゃんのセリフが変化します。学園アイドルマスターのファンアート作品。無料・インストール不要。">
+    <link rel="canonical" href="https://momoko.morilab-garage.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Circle M@ster Momoko">
+    <meta property="og:url" content="https://momoko.morilab-garage.com/">
+    <meta property="og:title" content="Circle M@ster Momoko">
+    <meta property="og:description" content="マウスや指でフリーハンドの円を描き、真円度をスコアで競うWebゲーム。筆跡の重心と平均半径からのズレで判定し、スコアに応じて桃子ちゃんのセリフが変化します。学園アイドルマスターのファンアート作品。無料・インストール不要。">
+    <meta property="og:image" content="https://morilab-garage.com/screenshots/circle-master-momoko.png">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Circle M@ster Momoko",
+        "url": "https://momoko.morilab-garage.com/",
+        "inLanguage": "ja"
+      }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Circle M@ster Momoko",
+      "url": "https://momoko.morilab-garage.com/",
+      "description": "マウスや指でフリーハンドの円を描き、真円度をスコアで競うWebゲーム。筆跡の重心と平均半径からのズレで判定し、スコアに応じて桃子ちゃんのセリフが変化します。学園アイドルマスターのファンアート作品。無料・インストール不要。",
+      "image": "https://morilab-garage.com/screenshots/circle-master-momoko.png",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ja",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://morilab-garage.com/#person",
+        "name": "MasakiMori",
+        "url": "https://morilab-garage.com/about/"
+      }
+    }
+    </script>
 </head>
 <!-- Use h-dvh (dynamic viewport height) for better mobile support -->
 <body class="select-none overflow-auto overflow-x-hidden font-sans-mine bg-yellow-101 bg-(image:--bg-shapes) bg-center">
@@ -94,6 +131,45 @@
     </div>
 
     <script type="module" src="index.js"></script>
+
+<style>
+.mlg-about{box-sizing:border-box;max-width:720px;margin:0 auto;padding:2.5rem 1.25rem 2rem;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:15px;line-height:1.85;color:inherit;text-align:left}
+.mlg-about *{box-sizing:border-box}
+.mlg-about h2{font-size:1.35rem;line-height:1.4;margin:0 0 .75rem;font-weight:700}
+.mlg-about h3{font-size:1.05rem;margin:1.75rem 0 .5rem;font-weight:700}
+.mlg-about p{margin:.5rem 0}
+.mlg-about ul,.mlg-about ol{margin:.5rem 0;padding-left:1.4em}
+.mlg-about ul{list-style:disc}
+.mlg-about ol{list-style:decimal}
+.mlg-about li{margin:.2rem 0}
+.mlg-about dt{font-weight:700;margin-top:.75rem}
+.mlg-about dd{margin:.2rem 0 0}
+.mlg-about a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.mlg-credit{margin-top:2rem;padding-top:1rem;border-top:1px solid currentColor;border-top-color:color-mix(in srgb,currentColor 25%,transparent);font-size:13px;opacity:.85;display:flex;flex-wrap:wrap;gap:.25rem 1rem}
+#mlg-about-dialog{width:min(92vw,720px);max-height:85dvh;padding:0;border:0;border-radius:16px;background:#fff;color:#1a1a1a;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#mlg-about-dialog::backdrop{background:rgba(0,0,0,.55)}
+#mlg-about-dialog .mlg-about{padding-top:1.5rem}
+.mlg-close{position:sticky;top:0;float:right;margin:.5rem .5rem 0 0;width:44px;height:44px;border:0;border-radius:50%;background:#eee;color:#1a1a1a;font-size:22px;cursor:pointer}
+.mlg-open{position:fixed;z-index:2147483000;width:44px;height:44px;padding:0;border:0;border-radius:50%;font-size:20px !important;background:rgba(0,0,0,.6);color:#fff;font:600 13px/1 system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(4px)}
+.mlg-open:focus-visible,.mlg-close:focus-visible{outline:3px solid #27ff0b;outline-offset:2px}
+</style>
+<button type="button" class="mlg-open" style="left:12px;bottom:12px" aria-label="このアプリについて" title="このアプリについて" aria-haspopup="dialog" onclick="event.stopPropagation();document.getElementById('mlg-about-dialog').showModal()">?</button>
+<dialog id="mlg-about-dialog" aria-labelledby="mlg-about-title" onclick="event.stopPropagation();if(event.target===this)this.close()" onmousedown="event.stopPropagation()" ontouchstart="event.stopPropagation()">
+<button type="button" class="mlg-close" aria-label="閉じる" onclick="this.closest('dialog').close()">×</button>
+<section class="mlg-about" aria-labelledby="mlg-about-title">
+<h2 id="mlg-about-title">Circle M@ster Momokoとは</h2>
+<p>「トゲトゲなさんかくを、まあるくしてね。」——桃子ちゃんのリクエストに応えるべく、マウスや指でフリーハンドの円を描いて真円度を競うWebゲームです。</p><p>描いた筆跡から基準となる円を計算し、どれだけ真円に近いかをスコアで判定します。スコアに応じて桃子ちゃんのセリフが変化するのが醍醐味です。学園アイドルマスターのファンアートとして制作しました。</p>
+<h3>遊び方</h3>
+<ol><li>画面中央のエリアに、マウス（スマホなら指）で円を描きます。</li><li>描き終えると真円度がスコアとして表示されます。</li><li>スコアに応じた桃子ちゃんのリアクションを楽しみつつ、より真円に近い円でハイスコアを目指しましょう。</li></ol>
+<h3>主な機能・特徴</h3>
+<ul><li>HTML5 Canvas API で筆跡を取得</li><li>筆跡の重心と平均半径から基準円を求め、ズレと始点・終点の隙間で真円度をスコア化</li><li>スコアに応じてキャラクターのセリフが変化</li><li>PC・スマートフォンの両方に対応</li></ul>
+<h3>よくある質問</h3>
+<dl><dt>無料で使えますか？</dt><dd>はい。無料で、会員登録やアプリのインストールも不要です。ブラウザでこのページを開くだけで使えます。</dd><dt>スマホでも遊べますか？</dt><dd>はい。タッチ操作で指を使って円を描けます。</dd><dt>100%を出すコツは？</dt><dd>ある程度の大きさで、なめらかに描くのがコツです。始点と終点のすき間も減点の対象になるので、描き始めの位置にきちんと戻って円を閉じましょう。線の太さ程度のブレは許容されるので、細かい震えはあまり気にしなくて大丈夫です。</dd><dt>円として判定されないのはなぜ？</dt><dd>線を構成する点が少なすぎると、円として判定しません。小さく素早く描くと点が足りなくなりやすいので、大きめにゆっくり描いてみてください。</dd><dt>画面のどこに描いてもいいですか？</dt><dd>はい。描いた線そのものから基準の円を求めるので、位置や大きさによる有利・不利はありません。</dd><dt>スコアをシェアするには？</dt><dd>結果のシェアボタンから X に投稿できます。スコアと桃子ちゃんのセリフ、ハッシュタグ「#CircleMasterMomoko」が自動で入ります。</dd></dl>
+<p class="mlg-credit"><span>制作: <a href="https://morilab-garage.com/">MasakiMori（Mori Lab）</a></span><a href="https://morilab-garage.com/projects/circle-master-momoko/">制作の背景・技術構成</a><a href="https://morilab-garage.com/projects/">ほかの制作物</a><a href="https://morilab-garage.com/privacy/">プライバシーポリシー</a></p>
+</section>
+</dialog>
+<!-- Cloudflare Web Analytics -->
+<!--<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f9c19e1133b547578ea0f0761266f537"}'></script>-->
 </body>
 </html>
 
