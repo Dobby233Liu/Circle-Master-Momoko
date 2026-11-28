@@ -63,7 +63,6 @@ export default defineConfig({
             type: "unpkg",
         }),
         tailwindcss(),
-        singleFile(),
         html({
             minify: {
                 collapseWhitespace: true,
@@ -78,6 +77,8 @@ export default defineConfig({
                 useShortDoctype: true,
                 processScripts: ["application/ld+json"]
             }
-        })
+        }),
+        // FIXME: Sadly it seems like something is causing this plugin to fail
+        //singleFile(),
     ]
 })

@@ -19,7 +19,7 @@
     pnpm build
     ```
 
-    And open `dist/index.html` in a browser (HTTP server not required).
+- Host `dist/` with a HTTP server and go to the site in a browser.
 
 Then:
 
