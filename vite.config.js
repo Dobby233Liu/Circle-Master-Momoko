@@ -82,4 +82,4 @@ export default defineConfig({
         // FIXME: Sadly it seems like something is causing this plugin to fail
         //singleFile(),
     ]
-})
+});
