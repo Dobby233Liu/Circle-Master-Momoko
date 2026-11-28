@@ -75,7 +75,8 @@ export default defineConfig({
                 preventAttributesEscaping: true,
                 removeScriptTypeAttributes: true,
                 removeStyleLinkTypeAttributes: true,
-                useShortDoctype: true
+                useShortDoctype: true,
+                processScripts: ["application/ld+json"]
             }
         })
     ]
