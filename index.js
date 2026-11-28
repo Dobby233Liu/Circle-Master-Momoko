@@ -1,6 +1,7 @@
 import "./index.css";
 import i18nResources from "./i18n/resources.json";
 import { initI18n, setTextLocalizable } from "./i18n.js";
+import i18next from "i18next";
 
 // vite-plugin-html cdn plugin doesn't exclude fa automatically for some reason
 // regardless of how I import the modules
