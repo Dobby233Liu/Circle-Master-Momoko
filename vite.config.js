@@ -8,6 +8,7 @@ export default defineConfig({
     appType: "spa",
     base: "./",
     build: {
+        assetsDir: "",
         minify: "terser",
         modulePreload: false,
         rolldownOptions: {
