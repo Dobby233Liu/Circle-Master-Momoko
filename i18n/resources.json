@@ -102,7 +102,9 @@
             "acceptedInputTypes": "<i class=\"fa-solid fa-computer-mouse mr-1\"></i>鼠标 / <i class=\"fa-solid fa-fingerprint mr-1\"></i>手指绘制",
             "languageName": "中文（简体）",
             "languageSelectorTooltip": "选择语言",
-            "shareTweetTooltip": "分享到 X/Twitter"
+            "shareTweetTooltip": "分享到 X/Twitter",
+            "mlgAboutOpenTooltip": "关于本应用",
+            "mlgAboutCloseTooltip": "关闭"
         }
     },
     "en": {
@@ -154,7 +156,9 @@
             "acceptedInputTypes": "Use <i class=\"fa-solid fa-computer-mouse mx-1\"></i>mouse / <i class=\"fa-solid fa-fingerprint mr-1\"></i>finger",
             "languageName": "English",
             "languageSelectorTooltip": "Select language",
-            "shareTweetTooltip": "Share on X/Twitter"
+            "shareTweetTooltip": "Share on X/Twitter",
+            "mlgAboutOpenTooltip": "About this app",
+            "mlgAboutCloseTooltip": "Close"
         }
     }
 }

@@ -14,7 +14,7 @@ export const PROP_KV_SPLITTER = "::";
 export const PROP_ENTRY_SPLITTER = "%%";
 function splitProp(mainProp) {
     if (!mainProp) return;
-    
+
     const items = mainProp.split(PROP_ENTRY_SPLITTER);
     const map = new Map();
     for (const item of items) {
@@ -36,16 +36,16 @@ function mergeProp(props, kvProcess) {
 function applyI18nToTextOf(elem) {
     const keysByProp = splitProp(elem.dataset.i18n);
     if (keysByProp?.size == 0) return;
-    
+
     const contextByProp = splitProp(elem.dataset.i18nContext);
     const interpolationByProp = splitProp(elem.dataset.i18nInterpolationData);
-    
+
     for (const [prop, key] of keysByProp) {
         if (!(prop in elem)) {
             console.error("Attempted to apply i18n on nonexistent property", elem, prop);
             return false;
         }
-        
+
         const propInterpolationRaw = interpolationByProp?.get(prop);
         let propInterpolation;
         if (propInterpolationRaw) {
@@ -58,13 +58,13 @@ function applyI18nToTextOf(elem) {
                 return false;
             }
         }
-        
+
         elem[prop] = i18next.t(key, {
             context: contextByProp?.get(prop),
             ...propInterpolation
         });
     }
-    
+
     return true;
 }
 function applyI18nToTextOfAll(root = document) {
@@ -75,17 +75,24 @@ function applyI18nToTextOfAll(root = document) {
 function onLangChange() {
     document.documentElement.lang = i18next.language;
     applyI18nToTextOfAll();
+    document.dispatchEvent(new CustomEvent("d2l_languagechange", {
+        detail: {
+            resolvedLanguage: i18next.resolvedLanguage,
+            languages: i18next.languages
+        }
+    }));
 }
+
 const I18N_ATTRS = ["data-i18n", "data-i18n-context", "data-i18n-interpolation-data"];
 function onI18nLoaded() {
     onLangChange();
-    
+
     i18nObserver.observe(document, {
         subtree: true,
         attributes: true,
         attributeFilter: I18N_ATTRS
     });
-    
+
     languageSelector.replaceChildren();
     for (const lng of i18next.options.supportedLngsReal ?? i18next.options.supportedLngs) {
         const option = languageSelector.appendChild(document.createElement("option"));
@@ -131,7 +138,7 @@ export function setTextLocalizable(elem, key, options) {
 }
 
 /**
- * @param {import("i18next").InitOptions} o 
+ * @param {import("i18next").InitOptions} o
  * @returns {import("i18next").InitOptions}
  */
 function /*@__INLINE__*/ defineI18nextOptions(o) {

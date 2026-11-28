@@ -1,5 +1,5 @@
 import "./index.css";
-import i18nResources from "./i18n-resources.json";
+import i18nResources from "./i18n/resources.json";
 import { initI18n, setTextLocalizable } from "./i18n.js";
 
 // vite-plugin-html cdn plugin doesn't exclude fa automatically for some reason
@@ -31,23 +31,23 @@ const MIN_POINT_COUNT = 20;
 // Dynamic styles based on size
 let lineWidthUser = 12;
 let lineWidthGuide = 24;
-const THICKNESS_RATIO = 0.10; 
+const THICKNESS_RATIO = 0.10;
 
 async function init() {
     guideBtn.addEventListener("click", toggleGuide);
     document.getElementById("share-on-twitter").addEventListener("click", shareTwitter);
     document.getElementById("reset-game").addEventListener("click", resetGame);
-    
+
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
     canvas.addEventListener("contextrestored", redrawCanvas);
-    
+
     // Pointer events
     canvas.addEventListener('pointerdown', startDrawing);
     canvas.addEventListener('pointermove', draw);
     canvas.addEventListener('pointerup', endDrawing);
     canvas.addEventListener('pointerout', endDrawing);
-    
+
     await initI18n(i18nResources, {
         supportedLngs: ["ja", "zh-Hans", "zh-CN", "zh", "en"],
         supportedLngsReal: ["ja", "zh-Hans", "en"],
@@ -81,14 +81,14 @@ function resizeCanvas() {
     if (I_PREFER_MY_STUPID_ANIMATION_OVER_CORRECTNESS) {
         const header = document.getElementById('header-area');
         const footer = document.getElementById('footer-area');
-        
+
         // Calculate available space
         const windowDims = document.documentElement.getBoundingClientRect();
-        
+
         // Subtract body padding + vertical UI element heights + vertical margin of canvas
         const uiHeight = 16 + header.getBoundingClientRect().height + footer.getBoundingClientRect().height + 16;
         const availableHeight = windowDims.height - uiHeight;
-        
+
         // Determine the maximum possible square size
         canvasSize = Math.min(windowDims.width, availableHeight);
     } else {
@@ -97,10 +97,10 @@ function resizeCanvas() {
         canvasSize = container.getBoundingClientRect().width;
         canvas.classList.remove("hidden");
     }
-    
+
     // Update styling params
     // Adjusted: Made the lines thinner relative to canvas size for a cleaner look
-    lineWidthUser = Math.max(6, canvasSize * 0.02); 
+    lineWidthUser = Math.max(6, canvasSize * 0.02);
     lineWidthGuide = lineWidthUser * 2;
 
     let resized = false;
@@ -111,7 +111,7 @@ function resizeCanvas() {
         canvas.height = realCanvasSize;
         resized = true;
     }
-    
+
     // Set style dimensions
     canvas.style.width = `${canvasSize}px`;
     canvas.style.height = `${canvasSize}px`;
@@ -128,7 +128,7 @@ function resizeCanvas() {
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         canvas.classList.remove("game-canvas-downscaled");
     }
-    
+
     if (resized) {
         redrawCanvas();
     }
@@ -148,8 +148,8 @@ function redrawCanvas() {
 function drawHint(results) {
     if (isGuideMode) {
         ctx.beginPath();
-        ctx.strokeStyle = results ? '#FFF7ED' : '#FED7AA'; 
-        ctx.lineWidth = lineWidthGuide; 
+        ctx.strokeStyle = results ? '#FFF7ED' : '#FED7AA';
+        ctx.lineWidth = lineWidthGuide;
         ctx.arc(canvasSize/2, canvasSize/2, canvasSize/3, 0, Math.PI * 2);
         ctx.stroke();
     }
@@ -160,16 +160,16 @@ class CircleGamePoint {
         this.x = x;
         this.y = y;
     }
-    
+
     static /*@__MANGLE_PROP__*/ fromPhysicalCanvasPos(x, y) {
         return new this(x / canvasSize, y / canvasSize);
     }
-    
+
     static /*@__MANGLE_PROP__*/ fromPointerEvent({ clientX, clientY }) {
         const rect = canvas.getBoundingClientRect();
         return this.fromPhysicalCanvasPos(clientX - rect.left, clientY - rect.top);
     }
-    
+
     /*@__MANGLE_PROP__*/ toCanvasPos() {
         return [this.x * canvasSize, this.y * canvasSize];
     }
@@ -178,7 +178,7 @@ class CircleGamePoint {
 function setupUserBrush() {
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    ctx.strokeStyle = '#EFB864'; 
+    ctx.strokeStyle = '#EFB864';
     ctx.lineWidth = lineWidthUser;
 }
 function clearCanvas() {
@@ -203,7 +203,7 @@ function startDrawing(e) {
         return;
     }
     currentPointer = e.pointerId;
-    
+
     if (!resultOverlay.classList.contains('hidden')) {
         if (startDrawingDebounceTimer) return;
         resetGame();
@@ -214,8 +214,8 @@ function startDrawing(e) {
     resultOverlay.classList.remove('animate-fade-in-and-slide-up');
     resultOverlay.classList.add('hidden');
     clearCanvas();
-    drawHint(); 
-    
+    drawHint();
+
     setupUserBrush();
     ctx.beginPath();
     const pos = CircleGamePoint.fromPointerEvent(e);
@@ -228,7 +228,7 @@ function draw(e) {
     if (currentPointer != e.pointerId) return;
     if ((e.buttons & 1) == 0)
         return endDrawing(e);
-    
+
     const pos = CircleGamePoint.fromPointerEvent(e);
     points.push(pos);
     ctx.lineTo(...pos.toCanvasPos());
@@ -238,7 +238,7 @@ function draw(e) {
 function endDrawing(e) {
     if (!isDrawing) return;
     if (currentPointer != e.pointerId) return;
-    
+
     isDrawing = false;
     if (points.length < MIN_POINT_COUNT) return;
     evaluateCircle();
@@ -266,24 +266,24 @@ function evaluateCircle() {
     const distances = points.map(p => Math.sqrt((p.x - centerX) ** 2 + (p.y - centerY) ** 2));
     const avgRadius = distances.reduce((a, b) => a + b, 0) / distances.length;
 
-    const safeZoneHalfWidth = avgRadius * (THICKNESS_RATIO / 2); 
-    
+    const safeZoneHalfWidth = avgRadius * (THICKNESS_RATIO / 2);
+
     let errorSum = 0;
     distances.forEach(d => {
         const diff = Math.abs(d - avgRadius);
         const adjustedDiff = Math.max(0, diff - safeZoneHalfWidth);
         errorSum += adjustedDiff;
     });
-    
+
     const errorRate = errorSum / distances.length / avgRadius;
 
     const start = points[0];
     const end = points[points.length - 1];
     const gap = Math.sqrt((start.x - end.x) ** 2 + (start.y - end.y) ** 2);
     const adjustedGap = Math.max(0, gap - (avgRadius * THICKNESS_RATIO));
-    const gapPenalty = (adjustedGap / avgRadius) * 0.1; 
+    const gapPenalty = (adjustedGap / avgRadius) * 0.1;
 
-    let rawScore = 100 - (errorRate * 250 + gapPenalty * 100); 
+    let rawScore = 100 - (errorRate * 250 + gapPenalty * 100);
     let score = Math.round(rawScore);
     score = Math.max(0, Math.min(100, score));
 
@@ -298,14 +298,14 @@ function showResultGraphics(cx, cy, r) {
     cx = resultCx * canvasSize;
     cy = resultCy * canvasSize;
     r = resultR * canvasSize;
-    
+
     clearCanvas();
     drawHint(true);
 
     const visualThickness = r * THICKNESS_RATIO;
     ctx.strokeStyle = 'rgba(239, 184, 100, 0.4)';
     ctx.lineWidth = visualThickness;
-    
+
     // 1. Ideal "Thick" Circle
     ctx.beginPath();
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
@@ -315,10 +315,10 @@ function showResultGraphics(cx, cy, r) {
     ctx.globalCompositeOperation = 'xor';
     drawUserPainting();
     ctx.globalCompositeOperation = 'source-over';
-    
+
     // --- OUTLINE LAYER ---
     ctx.beginPath();
-    ctx.strokeStyle = '#F8A5C2'; 
+    ctx.strokeStyle = '#F8A5C2';
     ctx.lineWidth = lineWidthUser * 0.4;
     ctx.setLineDash([lineWidthUser, lineWidthUser]);
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
@@ -343,7 +343,7 @@ function showResult(score, cx, cy, r) {
     setTextLocalizable(scoreDiv, "resultScoreDisplay", {
         interpolation: { count: score }
     });
-    
+
     let msgContext = 0;
     let colorClass = "text-gray-600";
 
@@ -352,11 +352,11 @@ function showResult(score, cx, cy, r) {
     if (score == 100) {
         msgContext = 100;
         colorClass = "text-orange-500";
-        triggerConfetti(score); 
+        triggerConfetti(score);
     } else if (score >= 90) {
         msgContext = 90;
         colorClass = "text-orange-400";
-        triggerConfetti(score); 
+        triggerConfetti(score);
     } else if (score >= 80) {
         msgContext = 80;
     } else if (score >= 60) {
@@ -369,7 +369,7 @@ function showResult(score, cx, cy, r) {
     currentMessage = msg;
     setTextLocalizable(messageDiv, msg);
     messageDiv.className = `font-bold whitespace-normal break-words leading-tight text-lg md:text-xl ${colorClass}`;
-    
+
     resultOverlay.classList.remove('hidden');
     resultOverlay.classList.add('animate-fade-in-and-slide-up');
 }
@@ -379,7 +379,7 @@ function shareTwitter() {
         score: currentScore,
         message: currentMessage
     });
-    const url = window.location.href; 
+    const url = window.location.href;
     const twitterUrl = new URL("https://twitter.com/intent/tweet");
     twitterUrl.searchParams.set("text", text);
     twitterUrl.searchParams.set("url", url);
@@ -399,8 +399,8 @@ function resetGame() {
 const confettiContainer = document.getElementById("confetti-container");
 function triggerConfetti(score) {
     const colors = ['#EFB864', '#F8A5C2', '#60A5FA', '#FCD34D', '#FFFFFF']; // TODO: unhardcode these?
-    const count = 100; 
-    
+    const count = 100;
+
     const newConfettis = [];
     for (let i = 0; i < count; i++) {
         const confetti = document.createElement('div');
@@ -409,7 +409,7 @@ function triggerConfetti(score) {
         confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
         confetti.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
         confetti.style.setProperty("--tw-rotate-z", `rotateZ(${Math.random() * 360}deg)`);
-        
+
         let shapes = ['confetti-triangle'];
         if (score >= 100) {
             shapes = ['confetti-circle', 'confetti-square', 'confetti-triangle'];
