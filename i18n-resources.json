@@ -48,7 +48,9 @@
             "acceptedInputTypes": "<i class=\"fa-solid fa-computer-mouse mr-1\"></i>マウス / <i class=\"fa-solid fa-fingerprint mx-1\"></i>指で描いてね",
             "languageName": "日本語",
             "languageSelectorTooltip": "言語を選択",
-            "shareTweetTooltip": "X/Twitterでシェア"
+            "shareTweetTooltip": "X/Twitterでシェア",
+            "mlgAboutOpenTooltip": "このアプリについて",
+            "mlgAboutCloseTooltip": "閉じる"
         }
     },
     "zh-Hans": {

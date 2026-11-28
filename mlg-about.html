@@ -1,0 +1,14 @@
+<link rel="stylesheet" href="./mlg-about.css" />
+
+<button type="button" id="mlg-about-dialog-open" class="mlg-open {=$align}" aria-haspopup="dialog"
+    aria-label="このアプリについて" title="このアプリについて"
+    data-i18n="ariaLabel::mlgAboutOpenTooltip%%title::mlgAboutOpenTooltip">?</button>
+
+<dialog id="mlg-about-dialog" aria-labelledby="mlg-about-title" data-article="{=$article}">
+    <button type="button" id="mlg-about-dialog-close" class="mlg-close"
+        aria-label="閉じる" data-i18n="ariaLabel::mlgAboutCloseTooltip">×</button>
+
+    <article class="mlg-about" aria-labelledby="mlg-about-title"></article>
+</dialog>
+
+<script type="module" src="mlg-about.js"></script>

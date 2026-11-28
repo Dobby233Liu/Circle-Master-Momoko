@@ -2,6 +2,7 @@ import { defineConfig } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 import { viteSingleFile as singleFile } from "vite-plugin-singlefile";
 import { useHtmlPlugin as html, useHtmlCdnPlugin } from "@tomjs/vite-plugin-html";
+import injectHTML from "vite-plugin-html-inject";
 
 export default defineConfig({
     appType: "spa",
@@ -41,6 +42,7 @@ export default defineConfig({
         }
     },
     plugins: [
+        injectHTML(),
         useHtmlCdnPlugin({
             modules: [
                 {
