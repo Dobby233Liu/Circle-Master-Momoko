@@ -1,58 +1,66 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-    <title>Circle M@ster Momoko - 真円を描いてスコアを競うWebゲーム</title>
-    <meta name="theme-color" content="#efb864" />
-    <meta property="og:locale:alternate" content="zh_CN" />
-    <meta property="og:locale:alternate" content="en_US" />
+    <meta charset="UTF-8" />
+
+    <title data-i18n="appName">Circle M@ster Momoko</title>
     <link rel="icon" href="./favicon.ico" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="./app.webmanifest" />
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#efb864" />
     <meta name="color-scheme" content="normal" />
-    <meta name="description" content="マウスや指でフリーハンドの円を描き、真円度をスコアで競うWebゲーム。筆跡の重心と平均半径からのズレで判定し、スコアに応じて桃子ちゃんのセリフが変化します。学園アイドルマスターのファンアート作品。無料・インストール不要。">
-    <link rel="canonical" href="https://momoko.morilab-garage.com/">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Circle M@ster Momoko">
-    <meta property="og:url" content="https://momoko.morilab-garage.com/">
-    <meta property="og:title" content="Circle M@ster Momoko">
-    <meta property="og:description" content="マウスや指でフリーハンドの円を描き、真円度をスコアで競うWebゲーム。筆跡の重心と平均半径からのズレで判定し、スコアに応じて桃子ちゃんのセリフが変化します。学園アイドルマスターのファンアート作品。無料・インストール不要。">
-    <meta property="og:image" content="https://morilab-garage.com/screenshots/circle-master-momoko.png">
-    <meta property="og:locale" content="ja_JP">
-    <meta name="twitter:card" content="summary_large_image">
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "Circle M@ster Momoko",
-        "url": "https://momoko.morilab-garage.com/",
-        "inLanguage": "ja"
-      }
-    </script>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Circle M@ster Momoko" />
+    <meta property="og:url" content="https://momoko.morilab-garage.com/" />
+    <meta property="og:title" content="Circle M@ster Momoko - 真円を描いてスコアを競うWebゲーム" />
+    <meta name="description" content="マウスや指でフリーハンドの円を描き、真円度をスコアで競うWebゲーム。筆跡の重心と平均半径からのズレで判定し、スコアに応じて桃子ちゃんのセリフが変化します。学園アイドルマスターのファンアート作品。無料・インストール不要。" />
+    <meta property="og:description" content="マウスや指でフリーハンドの円を描き、真円度をスコアで競うWebゲーム。筆跡の重心と平均半径からのズレで判定し、スコアに応じて桃子ちゃんのセリフが変化します。学園アイドルマスターのファンアート作品。無料・インストール不要。" />
+    <meta property="og:image" content="https://morilab-garage.com/screenshots/circle-master-momoko.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
+
     <script type="application/ld+json">
     {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Circle M@ster Momoko",
-      "url": "https://momoko.morilab-garage.com/",
-      "description": "マウスや指でフリーハンドの円を描き、真円度をスコアで競うWebゲーム。筆跡の重心と平均半径からのズレで判定し、スコアに応じて桃子ちゃんのセリフが変化します。学園アイドルマスターのファンアート作品。無料・インストール不要。",
-      "image": "https://morilab-garage.com/screenshots/circle-master-momoko.png",
-      "applicationCategory": "GameApplication",
-      "operatingSystem": "Web",
-      "inLanguage": "ja",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "JPY"
-      },
-      "author": {
-        "@type": "Person",
-        "@id": "https://morilab-garage.com/#person",
-        "name": "MasakiMori",
-        "url": "https://morilab-garage.com/about/"
-      }
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Circle M@ster Momoko",
+        "url": "https://momoko.morilab-garage.com/",
+        "description": "マウスや指でフリーハンドの円を描き、真円度をスコアで競うWebゲーム。筆跡の重心と平均半径からのズレで判定し、スコアに応じて桃子ちゃんのセリフが変化します。学園アイドルマスターのファンアート作品。無料・インストール不要。",
+        "image": "https://morilab-garage.com/screenshots/circle-master-momoko.png",
+        "applicationCategory": "GameApplication",
+        "availableLanguage": [
+            {
+                "@type": "Language",
+                "name": "Japanese",
+                "alternateName": "ja"
+            },
+            {
+                "@type": "Language",
+                "name": "Chinese (Simplified)",
+                "alternateName": "zh-Hans"
+            },
+            {
+                "@type": "Language",
+                "name": "English",
+                "alternateName": "en"
+            }
+        ],
+        "author": {
+            "@type": "Person",
+            "@id": "https://morilab-garage.com/#person",
+            "name": "MasakiMori",
+            "url": "https://morilab-garage.com/about/"
+        },
+        "owner": {
+            "@type": "Person",
+            "name": "Liu Wenyuan",
+            "url": "https://dobby233liu.github.io/"
+        }
     }
     </script>
 </head>
