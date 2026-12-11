@@ -1,0 +1,24 @@
+{
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Circle M@ster Momoko",
+    "url": "https://dobby233liu.github.io/Circle-Master-Momoko/",
+    "inLanguage": "ja",
+    "availableLanguage": [
+        {
+            "@type": "Language",
+            "name": "Japanese",
+            "alternateName": "ja"
+        },
+        {
+            "@type": "Language",
+            "name": "Chinese (Simplified)",
+            "alternateName": "zh-Hans"
+        },
+        {
+            "@type": "Language",
+            "name": "English",
+            "alternateName": "en"
+        }
+    ]
+}
