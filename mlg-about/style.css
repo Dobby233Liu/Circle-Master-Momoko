@@ -111,9 +111,7 @@
         font-size: 20px !important;
         background: rgba(0, 0, 0, 0.6);
         color: #fff;
-        font:
-            600 13px/1 system-ui,
-            sans-serif;
+        font: 600 13px/1 system-ui, sans-serif;
         cursor: pointer;
         backdrop-filter: blur(4px);
     }
