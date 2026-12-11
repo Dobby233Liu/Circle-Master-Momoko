@@ -4,51 +4,71 @@
         max-width: 720px;
         margin: 0 auto;
         padding: 2.5rem 1.25rem 2rem;
+
+        background-image: radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.10) 1px, transparent 0);
+        background-size: 25px 25px;
+
         font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
         font-size: 15px;
         line-height: 1.85;
-        color: inherit;
+        color: oklch(38% 0 1);
         text-align: left;
     }
 
     .mlg-about * {
         box-sizing: border-box;
     }
+
+    .mlg-about h1, .mlg-about h2, .mlg-about h3,
+    .mlg-about h4, .mlg-about h5, .mlg-about h6,
+    .mlg-about dt {
+        color: oklch(0% 0 0);
+        font-weight: 700;
+    }
+
     .mlg-about h2 {
         font-size: 1.35rem;
         line-height: 1.4;
         margin: 0 0 0.75rem;
-        font-weight: 700;
     }
     .mlg-about h3 {
         font-size: 1.05rem;
-        margin: 1.75rem 0 0.5rem;
-        font-weight: 700;
+        margin: 1.6rem 0 0.6rem;
+        font-weight: 600;
     }
+
     .mlg-about p {
         margin: 0.5rem 0;
     }
+
     .mlg-about ul,
     .mlg-about ol {
         margin: 0.5rem 0;
-        padding-left: 1.4em;
+        padding-inline-start: 1.625em;
     }
     .mlg-about ul {
         list-style: disc;
     }
+    .mlg-about ul > ::marker {
+        color: oklch(87% 0 0);
+    }
     .mlg-about ol {
         list-style: decimal;
     }
+    .mlg-about ol > ::marker {
+        color: oklch(55.6% 0 0);
+    }
     .mlg-about li {
         margin: 0.2rem 0;
+        padding-inline-start: .375em;
     }
     .mlg-about dt {
-        font-weight: 700;
         margin-top: 0.75rem;
     }
     .mlg-about dd {
         margin: 0.2rem 0 0;
     }
+
     .mlg-about a {
         color: inherit;
         text-decoration: underline;
@@ -117,6 +137,12 @@
         font: 600 20px/1 system-ui, sans-serif;
         cursor: pointer;
         backdrop-filter: blur(4px);
+        transition: .15s cubic-bezier(.4, 0, .2, 1);
+        transition-property: background transform;
+    }
+    .mlg-open:hover, .mlg-open:active {
+        background: rgba(0, 0, 0, 0.8);
+        transform: scale(1.05);
     }
     .mlg-open.mlg-open-left {
         left: 12px; bottom: 12px;
