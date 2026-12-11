@@ -55,11 +55,15 @@
         text-underline-offset: 3px;
     }
 
-    .mlg-credit {
-        margin-top: 2rem;
-        padding-top: 1rem;
+    .mlg-about hr {
+        margin-block-start: 1em;
+        margin-block-end: 1em;
         border-top: 1px solid currentColor;
         border-top-color: color-mix(in srgb, currentColor 25%, transparent);
+    }
+
+    .mlg-credit {
+        margin-top: 2rem;
         font-size: 13px;
         opacity: 0.85;
         display: flex;
