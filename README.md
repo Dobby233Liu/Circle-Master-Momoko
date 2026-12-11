@@ -53,6 +53,8 @@ Then:
   about dialog
 - 2026-11-28+29: Manually merge sensible changes; rework `mlg-about`;
   update translations; change canonical URL
+  - New localized strings were generated with DeepSeek and Google Translate (classic
+    mode)
 
 ## ライセンス
 
