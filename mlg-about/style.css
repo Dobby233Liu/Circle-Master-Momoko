@@ -111,9 +111,10 @@
 
     .mlg-close {
         position: sticky;
-        top: 0;
+        top: 0.5rem;
+        right: 0.5rem;
+        margin: 0;
         float: right;
-        margin: 0.5rem 0.5rem 0 0;
         width: 44px;
         height: 44px;
         border: 0;
