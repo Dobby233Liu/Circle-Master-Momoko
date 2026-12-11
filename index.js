@@ -1,5 +1,7 @@
 import "./index.css";
-import i18nResources from "./i18n/resources.json";
+import i18nJaResources from "./i18n/ja/resources.json";
+import i18nZhHansResources from "./i18n/zh-Hans/resources.json";
+import i18nEnResources from "./i18n/en/resources.json";
 import { initI18n, setTextLocalizable } from "./i18n.js";
 import i18next from "i18next";
 
@@ -49,7 +51,11 @@ async function init() {
     canvas.addEventListener('pointerup', endDrawing);
     canvas.addEventListener('pointerout', endDrawing);
 
-    await initI18n(i18nResources, {
+    await initI18n({
+        "ja": i18nJaResources,
+        "zh-Hans": i18nZhHansResources,
+        "en": i18nEnResources
+    }, {
         supportedLngs: ["ja", "zh-Hans", "zh-CN", "zh", "en"],
         supportedLngsReal: ["ja", "zh-Hans", "en"],
         fallbackLng: {

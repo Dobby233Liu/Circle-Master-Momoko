@@ -1,0 +1,54 @@
+{
+    "translation": {
+        "appName": "Circle M@ster Momoko",
+        "gameObjective": "トゲトゲなさんかくを、まあるくしてね。",
+        "guideToggleLabel_off": "ガイド: OFF",
+        "guideToggleLabel_on": "ガイド: ON",
+        "resultScoreLabel": "Score",
+        "resultScoreDisplay": "{{count}}%",
+        "resultComment100": [
+            "完璧！桃子のプロデューサーなら当然だね♪",
+            "すごーい！お兄ちゃん、やる時はやるんだね！",
+            "満点かぁ…へえ、お兄ちゃんのこと、見直したよ。",
+            "これが桃子のプロデュースの実力…なんてね、お兄ちゃんのおかげだよ。",
+            "見て見て！すっごく綺麗なマル！桃子、嬉しいな♪"
+        ],
+        "resultComment90": [
+            "うん、綺麗にまあるくなってるよ！合格点かな。",
+            "おしい！あとちょっとで完璧だったのに。",
+            "なかなかやるね。桃子も負けてられないな。",
+            "これならステージに出しても恥ずかしくない出来だよ。",
+            "お兄ちゃんの優しさが伝わってくるみたいな円だね。"
+        ],
+        "resultComment80": [
+            "トゲトゲはなくなってきたかな？",
+            "うーん、悪くはないけど…もっと上目指せるでしょ？",
+            "まあまあかな。でも、桃子はもっと期待してるよ。",
+            "少し歪んでるけど、味があるといえばあるかも？",
+            "練習の成果は出てるよ。次はいけるんじゃない？"
+        ],
+        "resultComment60": [
+            "まだちょっとサンカクっぽいかも…。",
+            "気が抜けてるんじゃない？桃子、怒るよ？",
+            "お兄ちゃん、疲れてるの？休憩する？",
+            "これじゃ「ローリングさんかく」だね。もっとまあるくして！",
+            "集中力が足りないよ。プロなら結果出してよね。"
+        ],
+        "resultComment0": [
+            "お兄ちゃん、ちゃんとやってよー！",
+            "はぁ…これじゃ桃子のプロデューサー失格だよ。",
+            "何これ…芸術的すぎて桃子にはわからないよ。",
+            "ふざけてるなら、踏み台にしちゃうからね！",
+            "もう一回！納得いくまで帰さないから。"
+        ],
+        "shareTweet": "Post",
+        "shareTweetText": "$t(appName)でスコア$t(resultScoreDisplay, {'count': {{score}}})を出したよ！\n桃子「$t({{message}})」\n#CircleMasterMomoko",
+        "retry": "もう一回",
+        "acceptedInputTypes": "<i class=\"fa-solid fa-computer-mouse mr-1\"></i>マウス / <i class=\"fa-solid fa-fingerprint mx-1\"></i>指で描いてね",
+        "languageName": "日本語",
+        "languageSelectorTooltip": "言語を選択",
+        "shareTweetTooltip": "X/Twitterでシェア",
+        "mlgAboutOpenTooltip": "このアプリについて",
+        "mlgAboutCloseTooltip": "閉じる"
+    }
+}
