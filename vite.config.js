@@ -79,7 +79,7 @@ export default defineConfig({
                 processScripts: ["application/ld+json"]
             }
         }),
-        // FIXME: Sadly it seems like something is causing this plugin to fail
+        // FIXME: The plugin fails to inject assets
         //singleFile(),
     ]
 });
