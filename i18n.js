@@ -43,7 +43,7 @@ function applyI18nToTextOf(elem) {
     for (const [prop, key] of keysByProp) {
         if (!(prop in elem)) {
             console.error("Attempted to apply i18n on nonexistent property", elem, prop);
-            return false;
+            continue;
         }
 
         const propInterpolationRaw = interpolationByProp?.get(prop);
@@ -59,10 +59,15 @@ function applyI18nToTextOf(elem) {
             }
         }
 
-        elem[prop] = i18next.t(key, {
+        const options = {
             context: contextByProp?.get(prop),
             ...propInterpolation
-        });
+        };
+        if (!i18next.exists(key, options)) {
+            console.error(`Could not find string ${key} with options`, options);
+            // fallthrough, as something else will show up if dev language is used
+        }
+        elem[prop] = i18next.t(key, options);
     }
 
     return true;
