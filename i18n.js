@@ -8,7 +8,6 @@ export function prepResourceLoad() {
     languageSelector.removeEventListener("change", onLanguageSelection);
     languageSelector.disabled = true;
 }
-prepResourceLoad();
 
 export const PROP_KV_SPLITTER = "::";
 export const PROP_ENTRY_SPLITTER = "%%";
@@ -154,6 +153,7 @@ function /*@__INLINE__*/ defineI18nextOptions(o) {
  * @param {import("i18next").InitOptions} options
  */
 export async function initI18n(resources={}, options={}) {
+    prepResourceLoad();
     i18next.use(i18nextBrowserLanguageDetector);
     i18next.on("languageChanged", onLangChange);
     i18next.on("initialized", onI18nLoaded);
