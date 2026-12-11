@@ -17,7 +17,7 @@ function getArticleByLanguages(articles, languages) {
     const closestLanguage =
         languages[Object.keys(articles).map(i => languages.indexOf(i))
             .filter(i => i >= 0).sort()[0]] ?? "";
-    const result = articles[closestLanguage];
+    const result = articles[closestLanguage] ?? articles[document.documentElement.lang];
     if (result == null)
         throw new Error("No article found for the current language, and no fallback was found");
     if (!(result instanceof HTMLTemplateElement))
