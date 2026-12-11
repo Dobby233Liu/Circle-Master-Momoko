@@ -55,6 +55,7 @@ Then:
   update translations; change canonical URL
   - New localized strings were generated with DeepSeek and Google Translate (classic
     mode)
+- 2026-12-11: Partially restyle about dialog, other cleanups
 
 ## ライセンス
 
