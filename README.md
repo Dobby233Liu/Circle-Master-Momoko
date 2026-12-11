@@ -19,7 +19,7 @@
     pnpm build
     ```
 
-- Host `dist/` with a HTTP server and go to the site in a browser.
+- Host `dist/` with a HTTP server and visit the server with a browser.
 
 Then:
 
