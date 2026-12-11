@@ -117,7 +117,8 @@ function resizeCanvas() {
     canvas.style.width = `${canvasSize}px`;
     canvas.style.height = `${canvasSize}px`;
     if (I_PREFER_MY_STUPID_ANIMATION_OVER_CORRECTNESS) {
-        // we have to do this which kills the animation, but honestly it wasn't good anyways
+        // with the flag enabled we let the container resize itself, which in turn kills the animation,
+        // but honestly it wasn't good anyways
         container.style.width = `${canvasSize}px`;
         container.style.height = `${canvasSize}px`;
     }
@@ -147,13 +148,12 @@ function redrawCanvas() {
 }
 
 function drawHint(results) {
-    if (isGuideMode) {
-        ctx.beginPath();
-        ctx.strokeStyle = results ? '#FFF7ED' : '#FED7AA';
-        ctx.lineWidth = lineWidthGuide;
-        ctx.arc(canvasSize/2, canvasSize/2, canvasSize/3, 0, Math.PI * 2);
-        ctx.stroke();
-    }
+    if (!isGuideMode) return;
+    ctx.beginPath();
+    ctx.strokeStyle = results ? '#FFF7ED' : '#FED7AA';
+    ctx.lineWidth = lineWidthGuide;
+    ctx.arc(canvasSize/2, canvasSize/2, canvasSize/3, 0, Math.PI * 2);
+    ctx.stroke();
 }
 
 class CircleGamePoint {
@@ -162,16 +162,16 @@ class CircleGamePoint {
         this.y = y;
     }
 
-    static /*@__MANGLE_PROP__*/ fromPhysicalCanvasPos(x, y) {
+    static fromPhysicalCanvasPos(x, y) {
         return new this(x / canvasSize, y / canvasSize);
     }
 
-    static /*@__MANGLE_PROP__*/ fromPointerEvent({ clientX, clientY }) {
+    static fromPointerEvent({ clientX, clientY }) {
         const rect = canvas.getBoundingClientRect();
         return this.fromPhysicalCanvasPos(clientX - rect.left, clientY - rect.top);
     }
 
-    /*@__MANGLE_PROP__*/ toCanvasPos() {
+    toCanvasPos() {
         return [this.x * canvasSize, this.y * canvasSize];
     }
 }
@@ -331,6 +331,7 @@ function showResultGraphics(cx, cy, r) {
     drawUserPainting();
 }
 
+let lastMessageColor = undefined;
 function showResult(score, cx, cy, r) {
     currentScore = score;
     startStartDrawingDebounce();
@@ -369,7 +370,9 @@ function showResult(score, cx, cy, r) {
     const msg = "resultComment" + msgContext + "." + msgIndex;
     currentMessage = msg;
     setTextLocalizable(messageDiv, msg);
-    messageDiv.className = `font-bold whitespace-normal break-words leading-tight text-lg md:text-xl ${colorClass}`;
+    if (lastMessageColor) messageDiv.classList.remove(lastMessageColor);
+    messageDiv.classList.add(colorClass);
+    lastMessageColor = colorClass;
 
     resultOverlay.classList.remove('hidden');
     resultOverlay.classList.add('animate-fade-in-and-slide-up');
@@ -400,10 +403,9 @@ function resetGame() {
 const confettiContainer = document.getElementById("confetti-container");
 function triggerConfetti(score) {
     const colors = ['#EFB864', '#F8A5C2', '#60A5FA', '#FCD34D', '#FFFFFF']; // TODO: unhardcode these?
-    const count = 100;
 
-    const newConfettis = [];
-    for (let i = 0; i < count; i++) {
+    const elements = [];
+    for (let i = 0; i < 100; i++) {
         const confetti = document.createElement('div');
         confetti.className = 'confetti';
         confetti.style.left = Math.random() * 100 + 'dvw';
@@ -420,8 +422,8 @@ function triggerConfetti(score) {
         const shape = shapes[Math.floor(Math.random() * shapes.length)];
         confetti.classList.add(shape);
 
-        newConfettis.push(confetti);
+        elements.push(confetti);
         confettiContainer.appendChild(confetti);
     }
-    setTimeout(() => newConfettis.forEach(i => i.remove()), 3500);
+    setTimeout(() => elements.forEach(i => i.remove()), 3500);
 }
